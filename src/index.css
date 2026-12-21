@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Alexandria", sans-serif;
+  --font-display: "El Messiri", "Alexandria", sans-serif;
+  --color-plum: #35102a;
+  --color-mist: #f4eff5;
+  --color-rouge: #c3142d;
+  --color-rouge-dark: #9c0f23;
+  --color-petal: #f7cfd6;
+  --color-ink: #22131e;
+  --color-soft: #6b5a68;
+  --color-line: #e3dae3;
+}
+
+@layer base {
+  body { @apply bg-white text-ink font-sans; }
+  h1, h2, h3 { @apply font-display font-bold text-balance; }
+  button, select { @apply cursor-pointer; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-rouge; }
+  footer :focus-visible, .on-plum :focus-visible { @apply outline-petal; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center rounded-full border px-8 font-bold transition-colors;
+}
+@utility btn-main { @apply border-rouge bg-rouge text-white hover:border-rouge-dark hover:bg-rouge-dark; }
+@utility btn-line { @apply border-plum bg-white text-plum hover:bg-mist; }
+@utility field { @apply min-h-12 w-full rounded-sm border border-soft/50 bg-white px-4 py-2; }
+@utility wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+
+select.field {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  background: white url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2335102a' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>") no-repeat left 0.75rem center / 1.25rem;
+}
+
+/* Odd-sized sets lead with one large product, so no row is left half empty. */
+.lead > :first-child { grid-column: span 2; }
+.lead > :first-child img { aspect-ratio: 4 / 3; }
+@media (width >= 48rem) {
+  .lead > :first-child img { aspect-ratio: 1; }
+  .lead-5 > :first-child { grid-row: span 2; }
+  .lead-5 > :first-child .tile { flex-grow: 1; }
+  .lead-3 > :first-child { grid-column: auto; }
+}
+
+/* The hovered product lifts off its tile. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile img { transition: translate 0.35s ease-out, scale 0.35s ease-out; }
+  a:hover > .tile img { translate: 0 -3%; scale: 1.05; }
+}
